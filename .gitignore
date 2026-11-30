@@ -1,0 +1,6 @@
+/*
+!/.gitignore
+!/.skill-lock.json
+!/skills/
+/skills/alma-*/
+/skills/**/.alma-snapshots
