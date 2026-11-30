@@ -1,5 +1,6 @@
 /*
 !/.gitignore
+!/README.md
 !/.skill-lock.json
 !/skills/
 /skills/alma-*/
