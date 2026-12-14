@@ -1,6 +1,6 @@
 # 个人 agent 技能库
 
-这个仓库就是 `~/.agents` 目录，保存我在各个编程 agent 之间共用的技能，目前 60 个。技能由 [`npx skills`](https://skills.sh/) 安装和更新，仓库记录每次变化，换机器时直接克隆。
+这个仓库就是 `~/.agents` 目录，保存我在各个编程 agent 之间共用的技能，目前 61 个。技能由 [`npx skills`](https://skills.sh/) 安装和更新，仓库记录每次变化，换机器时直接克隆。
 
 ## 目录结构
 
@@ -46,7 +46,7 @@ git -C ~/.agents status --short   # 应该没有输出
 
 ## Claude Code 的特殊处理
 
-60 个技能里有 57 个链接到 Claude Code，另外 3 个不装：
+61 个技能里有 58 个链接到 Claude Code，另外 3 个不装：
 
 | 技能 | 原因 |
 |---|---|
@@ -170,13 +170,14 @@ find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" -maxdepth 1 -xtype l -delete
 | `wait-what` | 是 | 让 agent 把没说清楚的上一条消息重讲一遍 |
 | `writing-for-agents` | | 编写给 agent 看的文档，如技能、AGENTS.md、CLAUDE.md |
 
-### michael-denyer/pstack-claude（28 个）
+### michael-denyer/pstack-claude（29 个）
 
 来源：<https://github.com/michael-denyer/pstack-claude>。
 
 | 技能 | 用途 |
 |---|---|
 | `benchmark-checklist` | 汇报性能数据前检查测量是否可信 |
+| `bro` | 用白话重述上一条消息，不用黑话 |
 | `show-me-your-work` | 为长时间或无人值守的工作记录 TSV 决策日志 |
 | `typescript-best-practices` | TypeScript 规范，处理 `.ts`、`.tsx` 时生效 |
 | `unslop` | 去掉文字里的 AI 腔 |

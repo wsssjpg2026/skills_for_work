@@ -38,6 +38,16 @@
       "sourceUrl": "https://github.com/michael-denyer/pstack-claude.git",
       "updatedAt": "2026-11-01T10:35:26.620Z"
     },
+    "bro": {
+      "commit": "0f34ae9bff7f3af6baa0830db2a9ff08addc8316",
+      "installedAt": "2026-12-14T02:12:38.861Z",
+      "skillFolderHash": "dfcc3113bd7ec0a923c3be0797788fb62cc62975",
+      "skillPath": "plugins/pstack/skills/bro/SKILL.md",
+      "source": "michael-denyer/pstack-claude",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/michael-denyer/pstack-claude.git",
+      "updatedAt": "2026-12-14T02:12:38.861Z"
+    },
     "code-review": {
       "installedAt": "2026-09-02T13:21:19.413Z",
       "skillFolderHash": "a8ef561571acbb611de8ff19ba6da75b197c63a8",
