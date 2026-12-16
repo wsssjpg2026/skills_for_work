@@ -10,7 +10,7 @@
 | `.skill-lock.json` | `npx skills` 的全局 lock，记录每个技能的来源仓库、路径和内容哈希 |
 | `.gitignore` | 默认忽略根目录下的一切，只放行 `README.md`、`.gitignore`、`.skill-lock.json` 和 `skills/` |
 
-本机的 `skills/alma-*` 由 Alma 管理，不进仓库，也不在 lock 里。
+本机的 `skills/alma-*` 由 Alma 管理，`skills/orca-*` 和 `skills/orchestration` 由 Orca 管理，都不进仓库，也不在 lock 里。
 
 ## 在新机器上安装
 
@@ -24,7 +24,7 @@ Codex 和 Gemini CLI 直接读取 `~/.agents/skills`，克隆完就能用。Clau
 
 ```bash
 export XDG_STATE_HOME=$(mktemp -d)
-names=$(ls ~/.agents/skills | grep -vxE 'alma-.*|code-review-from-claude|deep-research-from-claude|frontend-design')
+names=$(ls ~/.agents/skills | grep -vxE 'alma-.*|orca-.*|orchestration|code-review-from-claude|deep-research-from-claude|frontend-design')
 npx skills add ~/.agents/skills -g -a claude-code codex -s $names -y
 unset XDG_STATE_HOME
 ```
@@ -33,7 +33,7 @@ unset XDG_STATE_HOME
 
 - `XDG_STATE_HOME` 指向临时目录。从本地目录安装时，CLI 会把 lock 里的 GitHub 来源改写成本地路径，以后就无法更新。换个目录后，它改的是临时 lock。
 - `-a claude-code codex` 要同时写两个。只写 `claude-code` 时 CLI 会复制文件，副本不会跟着 `~/.agents` 更新。
-- `-s` 要列出名称。不要用 `-s '*'` 或 `--all`，否则会把 `alma-*` 和下一节排除的技能也装上。
+- `-s` 要列出名称。不要用 `-s '*'` 或 `--all`，否则会把 `alma-*`、`orca-*`、`orchestration` 和下一节排除的技能也装上。
 
 链接建在 `~/.claude/skills`。如果设置了 `CLAUDE_CONFIG_DIR`，就建在 `$CLAUDE_CONFIG_DIR/skills`。每个配置目录都要单独装一次。
 

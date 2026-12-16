@@ -6,3 +6,5 @@
 !/skills/
 /skills/alma-*/
 /skills/**/.alma-snapshots
+/skills/orca-*/
+/skills/orchestration/
