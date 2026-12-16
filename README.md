@@ -87,12 +87,10 @@ npx skills update -g -y          # 更新全部
 
 技能文件是各 agent 共用的，更新会同时影响 Codex、Gemini CLI 和 Claude Code。
 
-CLI 会把更新到的技能重新链接到它检测到的 agent，其中包括 Claude Code。排除的 3 个技能如果有更新，也会被链接上。更新后运行一次清理：
+CLI 会把更新到的技能重新链接到它检测到的 agent，其中包括 Claude Code。排除的 3 个技能里只有 `frontend-design` 由 lock 跟踪，有更新时会被重新链接上。更新后运行一次清理：
 
 ```bash
-for n in code-review-from-claude deep-research-from-claude frontend-design; do
-  rm -f "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/$n"
-done
+rm -f "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/frontend-design"
 ```
 
 这里的 `rm -f` 只删除链接，不会动 `~/.agents` 里的文件。
@@ -117,7 +115,7 @@ npx skills remove <名称> -g -y
 
 ### 修改
 
-第三方技能不要直接改。上游有新版本时，`npx skills update` 会覆盖本地修改。自己维护的 `*-from-claude` 两个技能在 [wsssjpg2026/skills](https://github.com/wsssjpg2026/skills) 里改，再用 `npx skills update` 同步过来。
+第三方技能不要直接改。上游有新版本时，`npx skills update` 会覆盖本地修改。自己维护的 `*-from-claude` 两个技能不在 `.skill-lock.json` 里，直接在本仓库 `skills/` 下修改并提交即可。
 
 ### 在另一台机器同步
 
@@ -215,8 +213,8 @@ find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" -maxdepth 1 -xtype l -delete
 
 | 技能 | 来源 | 手动 | 用途 |
 |---|---|---|---|
-| `code-review-from-claude` | [wsssjpg2026/skills](https://github.com/wsssjpg2026/skills) | | 审查 PR 的 bug，以及是否符合 CLAUDE.md、AGENTS.md |
-| `deep-research-from-claude` | [wsssjpg2026/skills](https://github.com/wsssjpg2026/skills) | 是 | 用子 agent 做多来源研究，写成综合报告 |
+| `code-review-from-claude` | 本仓库自维护 | | 审查 PR 的 bug，以及是否符合 CLAUDE.md、AGENTS.md |
+| `deep-research-from-claude` | 本仓库自维护 | 是 | 用子 agent 做多来源研究，写成综合报告 |
 | `show-me` | [humanlayer/skills](https://github.com/humanlayer/skills) | 是 | 用图、代码草图或 HTML 解释当前话题 |
 | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | | 前端视觉设计指导 |
 | `less-is-more` | [sno-ai/sno-station-skills](https://github.com/sno-ai/sno-station-skills) | | 写最少的代码，删掉过度构建的部分 |

@@ -57,15 +57,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-11-01T10:34:49.350Z"
     },
-    "code-review-from-claude": {
-      "installedAt": "2026-09-04T07:57:26.071Z",
-      "skillFolderHash": "1ac682b3d4a41ec82f27a45d324f3961c66af8db",
-      "skillPath": "skills/engineering/code-review-from-claude/SKILL.md",
-      "source": "wsssjpg2026/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wsssjpg2026/skills.git",
-      "updatedAt": "2026-11-01T13:32:51.790Z"
-    },
     "codebase-design": {
       "installedAt": "2026-09-02T13:21:19.425Z",
       "skillFolderHash": "4cbe1c131e1ea54109cb1e4e5f3c505810db6606",
@@ -74,15 +65,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-11-01T10:34:52.361Z"
-    },
-    "deep-research-from-claude": {
-      "installedAt": "2026-10-03T13:19:26.664Z",
-      "skillFolderHash": "9bb7e06f1199d232187a045eef5c0828446b9e76",
-      "skillPath": "skills/engineering/deep-research-from-claude/SKILL.md",
-      "source": "wsssjpg2026/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wsssjpg2026/skills.git",
-      "updatedAt": "2026-10-03T13:49:27.006Z"
     },
     "domain-modeling": {
       "installedAt": "2026-09-02T13:21:19.426Z",
