@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan Spec"
+  short_description: "探索需求并逐项确认，审核规格和工单后分别按明确指令发布"
+policy:
+  allow_implicit_invocation: false

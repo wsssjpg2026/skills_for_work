@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deliver Spec"
+  short_description: "按规格实现工单，完成双模型审查与全量测试，汇报后等待合并决定"
+policy:
+  allow_implicit_invocation: false
