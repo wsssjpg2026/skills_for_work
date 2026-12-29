@@ -11,12 +11,14 @@
     "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
     "zed",
+    "zencoder",
     "claude-code"
   ],
   "skills": {
@@ -452,6 +454,17 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/michael-denyer/pstack-claude.git",
       "updatedAt": "2026-11-30T06:13:05.583Z"
+    },
+    "skill-creator": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "installedAt": "2026-12-22T02:38:51.635Z",
+      "pluginName": "example-skills",
+      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-12-22T02:38:51.635Z"
     },
     "tdd": {
       "installedAt": "2026-09-02T13:21:19.431Z",
