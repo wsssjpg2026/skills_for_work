@@ -9,7 +9,7 @@
 | 后端实现 | `codex` / `gpt-6.3-astra` / `ultra` | `codex` / `gpt-6.3-astra` / `ultra` | Worker 随 Orca 设置；CLI 跳过 | `ultra` 会自动派生子任务，多工单并行时用量增加；启动确认时可临时改为 `max` |
 | 前端实现 | `antigravity` / `gemini-4-neon` / `high` | `agy` / `gemini-4-neon-high` / `high` | Worker 随 Orca 设置；CLI 跳过 | 需配合 `frontend-design` 并留运行证据 |
 | 外部审查 | `antigravity` / `gemini-4-carbon` / `high` | `agy` / `gemini-4-carbon-high` / `high` | Worker 随 Orca 设置；CLI 跳过 | 单模型外部审查（核查规则见 `external-review.md`） |
-| 独立验收测试 | 默认关闭 | 默认关闭 | — | 仅在规格 `Testing Decisions` 明确要求或启动时开启；开启时须明确模型与档位，且与外部审查区分模型 |
+| 独立验收测试 | 默认关闭 | 默认关闭 | — | 开启条件见主文件阶段 1 第 4 步；开启时须明确模型与档位，且与外部审查区分模型 |
 
 - 审查方法路径固定为：`~/.agents/skills/code-review-from-claude/SKILL.md`。
 - **模型 ID 差异**：Orca 目录中 `antigravity` 模型 ID **不含档位后缀**（如 `gemini-4-neon`、`gemini-4-carbon`），而 `agy` CLI 模型 ID **自带档位后缀**（如 `gemini-4-neon-high`、`gemini-4-carbon-high`）且必须与 `--effort` 一致；临时换模型时须分别按目标入口核对目录，不要靠字符串拼接。
