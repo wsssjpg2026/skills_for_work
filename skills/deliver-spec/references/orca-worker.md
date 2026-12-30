@@ -22,7 +22,7 @@
 
 ## 3. 阶段 1 开发、接力与新会话修复
 
-所有本地命令均加 `--environment local`，提示词写入仓库外临时文件并通过 `--spec-file` 传入，记录回执中的 Run、Task、Dispatch、工作区选择器、路径、分支与基线 SHA；启动后结束本轮等待唤醒，不轮询。**通用约定**：从 Bot 或多仓库上下文执行任何 `new-child`（含开发与外审）时均须补 `--repo <精确仓库>`；`worker-start` 仅传 `--json`（不传 `--full`），退出码非 0 时先看回执 `failedStage` 与 `next`，按 `ORCA skills get orchestration --reference references/recovery-and-cleanup.md` 处理，不自行重跑。
+所有本地命令均加 `--environment local`，提示词写入仓库外临时文件并通过 `--spec-file` 传入，记录回执中的 Run、Task、Dispatch、工作区选择器、路径、分支与基线 SHA；启动后结束本轮等待唤醒，不轮询。**通用约定**：从 Bot 或多仓库上下文执行任何 `new-child`（含开发与外审）时均须补 `--repo <精确仓库>`；`worker-start` 仅传 `--json`（不传 `--full`），退出码非 0 时先看回执 `failedStage` 与 `next`，按同版本 `ORCA skills get orchestration` 的恢复参考处理，不自行重跑。
 
 - **并行新工单**（每批约 4 个，仅派发阻塞依赖已解除的工单，不用 `--deps` 自动解锁）：
   ```bash
@@ -39,7 +39,7 @@
 
 ## 4. 阶段 2 一次性只读审查工作树
 
-- **建立**：每轮新建独立审查工作树，`--base-branch` 指向本轮受审提交 `<HEAD_SHA>`（若宿主机拒绝裸 SHA，记录并在受审提交建临时引用，或核实 PR 分支当前确为 `<HEAD_SHA>` 后再传），`--setup skip`：
+- **建立**：每轮新建独立审查工作树（Bot 或多仓库上下文同样补 `--repo <精确仓库>`），`--base-branch` 指向本轮受审提交 `<HEAD_SHA>`（若宿主机拒绝裸 SHA，记录并在受审提交建临时引用，或核实 PR 分支当前确为 `<HEAD_SHA>` 后再传），`--setup skip`：
   ```bash
   ORCA orchestration worker-start --environment local \
     --worktree new-child --name review-r<K> --base-branch <HEAD_SHA> --setup skip \
