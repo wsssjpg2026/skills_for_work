@@ -3,6 +3,7 @@
 !/AGENTS.md
 !/README.md
 !/.skill-lock.json
+!/playbooks/
 !/skills/
 /skills/alma-*/
 /skills/**/.alma-snapshots
