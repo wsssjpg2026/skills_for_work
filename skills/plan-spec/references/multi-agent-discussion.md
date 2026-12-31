@@ -4,8 +4,8 @@
 
 ## 1. 成员与窗口管理（Orca 环境）
 
-- 以用户点名的成员为准；用户只说「开启多方讨论」而未点名时，从默认规格讨论名单（`Opus(Spec)`、`Fable(Spec)`、`Carbon(Spec)`、`Astra(Spec)`）中联系当前环境实际可联系的成员，并在开场说明实际邀请名单。若主持者本身在名单内，直接以独立成员身份参与，不给自己发消息。
-- **专属窗口复用**：每个新议题首次联系某位 bot 时，用 `ORCA orchestration send --to 'bot:<名称>' --chat new --type question ...` 开专属窗口；同一议题后续全程复用该窗口的 `--chat <id>`，不向对方 Home Chat 重复发消息。
+- 以用户点名的成员为准；用户只说「开启多方讨论」而未点名时，从默认规格讨论名单（`Opus(Spec)`、`Fable(Spec)`、`Carbon(Spec)`、`Astra(Spec)`、`Neon(Spec)`；不同机器或存在同名 bot 时以 `ORCA bot list` 中的 `(Spec)` 成员及 id 地址为准）联系实际可用成员，并在开场说明邀请名单。若主持者本身在名单内，直接以独立成员身份参与，不给自己发消息。
+- **专属窗口复用**：每个新议题首次联系某位 bot 时，用 `ORCA orchestration send --to 'bot:<名称或id>' --chat new --type question ...` 开专属窗口；同一议题后续全程复用该窗口的 `--chat <id>`，不向对方 Home Chat 重复发消息。
 
 ## 2. 阶段 1 协作节奏（独立调研 → 多方讨论 → 单题提问）
 

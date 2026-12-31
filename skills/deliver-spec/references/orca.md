@@ -4,11 +4,11 @@
 
 ## 1. 就绪与目录核对
 
-- 确认 `ORCA status --environment local --json` 就绪后走本文件；有 Orca 信号但连接异常时按 `orchestration` 恢复或停下报告，不静默降级为 CLI。
+- 确认 `ORCA status --environment local --json` 就绪后走本文件。
 - **权限**：`worker-start` 无跳过权限参数，遵循用户在 Orca 中的新标签页设置（启动确认时注明「权限：随 Orca 设置」）。
-- **模型目录核对（无 `OK` 探活）**：开工前运行 `ORCA agent models --environment local --agent <agent> --json` 核对本轮实际模型的 ID 和档位（默认后端 `--agent codex`，前端与外审 `--agent antigravity`）。`antigravity` 在 Orca 目录里的模型 ID **不含档位后缀**（如 `gemini-4-neon`、`gemini-4-carbon`），不要手工拼接后缀。
+- **模型目录核对**：开工前运行 `ORCA agent models --environment local --agent <agent> --json` 核对本轮实际模型的 ID 和档位（默认后端 `--agent codex`，前端与外审 `--agent antigravity`）。`antigravity` 在 Orca 目录里的模型 ID **不含档位后缀**（如 `gemini-4-neon`、`gemini-4-carbon`），不要手工拼接后缀。
 
-## 2. 派发、接力、外审与重试真坑
+## 2. 派发、外审与重试真坑
 
 - **建子工作树必传 `--base-branch`**：`--worktree new-child` 默认从仓库默认分支切出，漏传不会报错但会丢掉已集成代码或审错提交；开发传集成分支，外审传受审提交（宿主机若拒绝裸 SHA，核实 PR 分支指向或建临时引用后再传）。Bot 或多仓库上下文补 `--repo <精确仓库>`。
 - **修复一律开新会话**：内部预审、外部审查与全量失败的修复，必须用 `worker-start` 开新 Task/新会话，**不要按默认习惯用 `send` 续接旧会话**，也不用 `--terminal` 复用旧终端。
