@@ -1,5 +1,5 @@
 interface:
   display_name: "Deliver Spec"
-  short_description: "按规格实现工单，完成独立外审与全量测试，汇报后等待合并决定"
+  short_description: "按规格开发、内部预审、独立外审并跑全量测试，汇报后等待合并决定"
 policy:
   allow_implicit_invocation: false
