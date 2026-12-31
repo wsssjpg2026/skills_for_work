@@ -213,8 +213,8 @@ find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" -maxdepth 1 -xtype l -delete
 
 | 技能 | 来源 | 手动 | 用途 |
 |---|---|---|---|
-| `plan-spec` | 本仓库自维护 | 是 | 需求规划工作流：探索仓库、多方讨论访谈、起草规格并拆分带依赖关系的工单，含显式「发布」门禁 |
-| `deliver-spec` | 本仓库自维护 | 是 | 规格交付工作流：按规格编排子工单开发、独立外部审查循环、同步主干并跑全量测试，交付待确认 PR |
+| `plan-spec` | 本仓库自维护 | 是 | 需求规划工作流：探索仓库、单题访谈（按需多方讨论）、起草规格并拆分带依赖关系的工单，含显式「发布」门禁 |
+| `deliver-spec` | 本仓库自维护 | 是 | 规格交付工作流：按规格编排开发与内部预审、默认先合主干并做独立外部审查、最后跑全量测试，交付待确认 PR |
 | `code-review-from-claude` | 本仓库自维护 | | 审查 PR 的 bug，以及是否符合 CLAUDE.md、AGENTS.md |
 | `deep-research-from-claude` | 本仓库自维护 | 是 | 用子 agent 做多来源研究，写成综合报告 |
 | `show-me` | [humanlayer/skills](https://github.com/humanlayer/skills) | 是 | 用图、代码草图或 HTML 解释当前话题 |
